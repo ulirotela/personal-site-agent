@@ -123,9 +123,27 @@ chatForm.addEventListener("submit", (event) => {
 function addMessage(text, sender) {
   const msg = document.createElement("div");
   msg.className = `chat-msg chat-msg-${sender}`;
-  msg.textContent = text;
+  if (sender === "bot") {
+    msg.innerHTML = formatMessage(text);
+  } else {
+    msg.textContent = text;
+  }
   chatMessages.appendChild(msg);
   chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+//-- turns the bot's markdown (**bold**, line breaks) into safe HTML
+function formatMessage(text) {
+  const escaped = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  // while typing, an unclosed ** would show as raw asterisks: close it
+  const balanced =
+    (escaped.match(/\*\*/g) || []).length % 2 ? escaped + "**" : escaped;
+  return balanced
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br>");
 }
 
 //-- bot message, word by word
@@ -136,9 +154,11 @@ function addMessageWordByWord(text, onDone) {
 
   const words = text.split(" ");
   let i = 0;
+  let shown = "";
 
   const timer = setInterval(() => {
-    msg.textContent += (i === 0 ? "" : " ") + words[i];
+    shown += (i === 0 ? "" : " ") + words[i];
+    msg.innerHTML = formatMessage(shown);
     chatMessages.scrollTop = chatMessages.scrollHeight;
     i++;
     if (i >= words.length) {
