@@ -46,9 +46,7 @@ CHUNKS = [
             "an MSc in Applied Software Development (QQI Level 9) from CCT College Dublin "
             "(2nd Class Honours), a Certificate in Artificial Intelligence from the University of "
             "Limerick (2026), and a Bachelor's degree in Computer Science from the Catholic "
-            "University of Asuncion, Paraguay. He also completed the 44-hour Complete A.I. & "
-            "Machine Learning, Data Science Bootcamp (Zero To Mastery), covering Pandas, NumPy, "
-            "Matplotlib, scikit-learn, TensorFlow/Keras, transfer learning and NLP."
+            "University of Asuncion, Paraguay."
         ),
     },
     {
