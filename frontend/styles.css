@@ -195,9 +195,44 @@ body.blog-page #nav {
 #hero {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
   justify-content: center;
+  gap: 3rem;
   padding-top: 6rem;
+}
+
+#hero .hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#hero .hero-photo {
+  width: 200px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  #hero {
+    gap: 1.5rem;
+  }
+  #hero .hero-photo {
+    width: 130px;
+  }
+}
+
+@media (max-width: 480px) {
+  #hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #hero .hero-photo {
+    width: 120px;
+  }
 }
 
 #hero h1 {

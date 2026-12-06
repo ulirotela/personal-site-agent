@@ -2,7 +2,7 @@
 Knowledge base content for RAG.
 Each entry is a self-contained chunk (one idea per chunk) tagged with the
 category it belongs to — matches the routing categories in app/agent.py
-(experience / projects / contact), so retrieval can filter by category
+(experience / projects / personal / contact), so retrieval can filter by category
 when we wire this into Pinecone (Step 6).
 """
 
@@ -42,10 +42,13 @@ CHUNKS = [
     {
         "category": "experience",
         "text": (
-            "Uli holds an MSc in Applied Software Development (QQI Level 9) from CCT College Dublin "
-            "(2nd Class Honours), an MSc in Development Practice (QQI Level 9) from Trinity College "
-            "Dublin, and a Bachelor's degree in Computer Science from the Catholic University of "
-            "Asuncion, Paraguay."
+            "Uli holds an MSc in Development Practice (QQI Level 9) from Trinity College Dublin, "
+            "an MSc in Applied Software Development (QQI Level 9) from CCT College Dublin "
+            "(2nd Class Honours), a Certificate in Artificial Intelligence from the University of "
+            "Limerick (2026), and a Bachelor's degree in Computer Science from the Catholic "
+            "University of Asuncion, Paraguay. He also completed the 44-hour Complete A.I. & "
+            "Machine Learning, Data Science Bootcamp (Zero To Mastery), covering Pandas, NumPy, "
+            "Matplotlib, scikit-learn, TensorFlow/Keras, transfer learning and NLP."
         ),
     },
     {
@@ -73,8 +76,8 @@ CHUNKS = [
         "category": "projects",
         "text": (
             "Uli's personal website runs on a multi-agent system built with LangGraph: a "
-            "classification agent routes each visitor question to one of three specialist agents "
-            "(experience, projects, or contact), each retrieving relevant content through a RAG "
+            "classification agent routes each visitor question to one of four specialist agents "
+            "(experience, projects, personal, or contact), each retrieving relevant content through a RAG "
             "pipeline backed by Pinecone. The system includes automatic fallback from OpenAI to "
             "Anthropic models for reliability, and is fully containerized and deployed."
         ),
@@ -99,10 +102,10 @@ CHUNKS = [
     {
         "category": "projects",
         "text": (
-            "Uli built a computer vision system for automated broken screen detection, rebuilding "
-            "and extending a solution he originally worked on while supporting device fleets at "
-            "General Motors. The system uses a trained vision model served through a FastAPI "
-            "endpoint to classify device screen images as damaged or intact."
+            "Uli built a computer vision system for broken and black screen detection (ResNet18, "
+            "PyTorch, transfer learning). At General Motors it classified screens across 9 Cadillac "
+            "Experience Centers and triggered email alerts to the facilities team. He rebuilt it as "
+            "a portfolio project served through a FastAPI endpoint."
         ),
     },
     {
@@ -156,8 +159,8 @@ CHUNKS = [
     {
         "category": "contact",
         "text": (
-            "Uli is based in Dublin, Ireland, holds a Stamp 4 visa with full working rights (no "
-            "sponsorship required), and is fluent in English and a native Spanish speaker. "
+            "Uli is based in Dublin, Ireland, does not need sponsorship to work in Ireland, "
+            "and is fluent in English and a native Spanish speaker. "
             "Email: ulirotela@gmail.com. GitHub: github.com/ulirotela."
         ),
     },
