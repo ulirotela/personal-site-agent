@@ -106,9 +106,10 @@ chatForm.addEventListener("submit", (event) => {
     })
     .then((data) => {
       typing.remove();
-      addMessage(data.response, "bot");
-      chatInput.disabled = false;
-      chatInput.focus();
+      addMessageWordByWord(data.response, () => {
+        chatInput.disabled = false;
+        chatInput.focus();
+      });
     })
     .catch(() => {
       typing.remove();
@@ -125,6 +126,26 @@ function addMessage(text, sender) {
   msg.textContent = text;
   chatMessages.appendChild(msg);
   chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+//-- bot message, word by word
+function addMessageWordByWord(text, onDone) {
+  const msg = document.createElement("div");
+  msg.className = "chat-msg chat-msg-bot";
+  chatMessages.appendChild(msg);
+
+  const words = text.split(" ");
+  let i = 0;
+
+  const timer = setInterval(() => {
+    msg.textContent += (i === 0 ? "" : " ") + words[i];
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    i++;
+    if (i >= words.length) {
+      clearInterval(timer);
+      if (onDone) onDone();
+    }
+  }, 40);
 }
 
 //-- showing typing
