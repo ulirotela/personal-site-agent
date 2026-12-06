@@ -83,15 +83,6 @@ CHUNKS = [
     {
         "category": "projects",
         "text": (
-            "Uli delivered a freelance project for VEMSA Consultora, an accounting firm in Paraguay: "
-            "a full public website, a client portal with document and case management, and an "
-            "internal admin panel for staff — all designed and iterated based on direct client "
-            "feedback and real brand research."
-        ),
-    },
-    {
-        "category": "projects",
-        "text": (
             "Uli built Interviewer Pro, an AI-powered mock interview simulator using Streamlit and "
             "GPT-4o, which conducts a structured practice interview based on the user's target role "
             "and company, then generates a score and detailed feedback."
@@ -122,14 +113,6 @@ CHUNKS = [
             "of representative questions paired with automated metrics for accuracy, hallucination "
             "detection, latency, and cost per response — giving visibility into how his production "
             "systems perform beyond just 'it works'."
-        ),
-    },
-    {
-        "category": "projects",
-        "text": (
-            "Uli built a website with an embedded AI assistant for the Paraguayan community in "
-            "Ireland, reusing the same multi-tenant chatbot engine with content and configuration "
-            "tailored to that community, deployed end-to-end for real users."
         ),
     },
     # --- Personal ---

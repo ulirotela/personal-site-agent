@@ -120,7 +120,7 @@ class ProductionAgent:
             system_prompt = SystemMessage(content="""
             You classify visitor questions on Uli's site into one of these categories:
             - experience: about his work history, skills, CV, professional experience.
-            - projects: about specific technical projects (VEMSA, Production API, Broken Screen Detection), architecture, or stack.
+            - projects: about specific technical projects (Production API, Broken Screen Detection, Interviewer Pro), architecture, or stack.
             - contact: wants to contact him, schedule a call, or asks about availability.
             - personal: about hobbies, interests, or what Uli likes outside of work.
             Choose the category that best matches the latest question.
